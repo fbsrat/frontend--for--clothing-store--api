@@ -1,0 +1,486 @@
+header
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    height: 10vh;
+
+    padding: 5px 15px;
+    border-bottom: solid 1px #e17055;
+    box-shadow: 5px 2px #e17055;
+    background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+    color: #2d3436;
+}
+
+header img
+{
+    height: 100%;
+}
+
+header div{
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+}
+
+header #links
+{
+    gap: 20px;
+    justify-content: flex-start;
+    align-items: flex-end;
+    padding-right: 20px;
+}
+
+header a {
+    color: #2d3436;
+    text-decoration: none;
+}
+
+header a:hover {
+    color: #e17055;
+}
+
+header .cart
+{
+    font-size: x-large;
+    padding-left: 10px;
+    padding-right: 10px;
+    cursor: pointer;
+}
+
+header .cart #cart-items
+{
+    font-size: .7em;
+    height: 50%;
+    align-items: start;
+    padding-left: 5px;
+}
+
+main
+{
+    display: grid;
+    grid-template-columns: 350px auto;
+    margin-top: 15px;
+    height: 87vh;
+}
+
+main > .filter-box
+{
+    width: 350px;
+    padding: 15px;
+}
+
+main #min-price .slider-selection {
+    background: #BABABA;
+}
+
+main > .content
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    width: 100%;
+    height: 87vh;
+    overflow: scroll;
+}
+
+main > .content-form
+{
+    display: flex;
+    flex-direction: column;
+    padding-right: 20px;
+}
+
+main > .content-form .cart-header,
+main > .content-form .cart-item
+{
+    border-bottom: solid 1px #ccc;
+}
+
+.content-form .photo
+{
+    display: flex;
+    gap: 10px;
+}
+
+.content-form .photo img
+{
+    width: 100px;
+    cursor: pointer;
+    border: solid 1px #ccc;
+}
+
+.content-form .cart-header
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content-form .cart-total
+{
+    margin: 10px 0;
+    color: maroon;
+}
+
+.product
+{
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+    /*width: 30%;*/
+    border: solid 1px #ccc;
+    padding: 5px;
+    border-radius: 5px;
+    margin: 5px;
+}
+.product  .photo
+{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px 10px 10px;
+}
+.product  .photo > img
+{
+    width: 33%;
+    cursor: pointer;
+    border: solid 1px #ccc;
+}
+
+.product .price
+{
+    font-weight: 900;
+    color: #e17055;
+}
+
+.modal-body img
+{
+    width:100%;
+}
+
+.product > .add-button
+{
+    display: flex;
+}
+
+.visible
+{
+    display: block;
+}
+
+.hidden
+{
+    display: none !important;
+}
+
+.modal
+{
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    background-color: #777777aa;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    padding: 30px;
+}
+
+.modal-dialog
+{
+    width: 50vw;
+}
+
+#errors
+{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100vw;
+    padding-top: 5px;
+    opacity: 90%;
+}
+#errors > div{
+    width: 33vw;
+}
+
+.alert
+{
+    margin-bottom: 2px !important;
+}
+/* Keep the buttons just below the last cart item. */
+#main:has(> .cart-checkout) {
+    grid-template-rows: auto auto;
+    align-content: start;
+}
+
+/* Center both buttons across the full page. */
+#main > .cart-checkout {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+}
+
+header#header-user {
+    background: #000;
+    color: #fff;
+    border-bottom: 1px solid #222;
+    box-shadow: none;
+}
+
+#header-user a,
+#header-user .cart,
+#header-user #cart-items {
+    color: #fff;
+}
+
+#header-user a:hover {
+    color: #bceacb;
+}
+#main:has(> .cart-checkout) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, max-content) auto auto;
+    align-content: start;
+    height: calc(90dvh - 15px);
+    box-sizing: border-box;
+    padding: 0 12px 20px;
+}
+
+#main:has(> .cart-checkout) > .filter-box {
+    display: none;
+}
+
+#main:has(> .cart-checkout) > #content {
+    width: min(100%, 760px);
+    justify-self: center;
+    min-height: 0;
+    padding-right: 0;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+#content .cart-header h1 {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+#content .cart-item {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 8px 0;
+    font-size: 14px;
+    line-height: 1.3;
+    flex-shrink: 0;
+}
+
+#content .cart-item h4 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+#content .cart-item > div:first-child,
+#content .cart-item > div:nth-child(3),
+#content .cart-item > div:last-child {
+    grid-column: 2;
+}
+
+#content .cart-item .photo {
+    display: contents;
+}
+
+#content .cart-item .photo img {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    align-self: center;
+}
+
+#content .cart-item .price {
+    grid-column: 3;
+    grid-row: 1;
+    white-space: nowrap;
+}
+#main > .cart-summary,
+#main > .cart-checkout {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+#main > .cart-summary {
+    width: min(100%, 300px);
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.3;
+}
+
+#main > .cart-summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+}
+
+#main > .cart-summary .summary-total {
+    border-top: 1px solid #ccc;
+    margin-top: 4px;
+    padding-top: 6px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+#main > .cart-checkout {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 0 0;
+}
+
+#main > .cart-checkout .btn {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    text-transform: none;
+}
+/* Cart only: use one centered column instead of the empty sidebar. */
+#main:has(.cart-checkout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, max-content) auto auto;
+    align-content: start;
+    height: calc(90dvh - 15px);
+    padding: 0 12px 20px;
+    box-sizing: border-box;
+}
+
+#main:has(.cart-checkout) > .filter-box {
+    display: none;
+}
+
+#main:has(.cart-checkout) > #content {
+    width: min(100%, 680px);
+    justify-self: center;
+    min-height: 0;
+    padding-right: 0;
+    overflow-y: auto;
+}
+
+#main #content .cart-header h1 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+#main #content .cart-item {
+    font-size: 12px;
+    line-height: 1.25;
+    padding: 6px 0;
+    flex-shrink: 0;
+}
+
+#main #content .cart-item h4,
+#main #content .cart-item .price {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+}
+
+#main #content .cart-item .photo img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+/* Center the totals and buttons across the whole page. */
+#main .cart-summary,
+#main .cart-checkout {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#main .cart-summary {
+    width: min(100%, 260px);
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+#main .cart-summary > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+}
+
+#main .cart-summary .summary-total {
+    font-size: 15px;
+    font-weight: 600;
+    border-top: 1px solid #ccc;
+    margin-top: 4px;
+    padding-top: 5px;
+}
+
+#main .cart-checkout {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 0 0;
+}
+
+#main .cart-checkout .btn {
+    font-size: 13px;
+    padding: 7px 12px;
+    text-transform: none;
+}
+.cart-fly {
+    position: fixed;
+    transform: translate(-50%, -50%);
+    z-index: 10000;
+    pointer-events: none;
+    background: #198754;
+    color: white;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+#main:has(.empty-cart) {
+    grid-template-columns: 1fr;
+    align-content: start;
+}
+
+#main:has(.empty-cart) > .filter-box {
+    display: none;
+}
+
+#main:has(.empty-cart) > #content {
+    width: min(100%, 680px);
+    justify-self: center;
+    padding-right: 0;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 60px 0;
+}
+
+.empty-cart span {
+    display: block;
+    font-size: 64px;
+    line-height: 1;
+}
+
+.empty-cart p {
+    margin: 14px 0 0;
+    font-size: 18px;
+    font-weight: 400;
+    color: #333;
+}
