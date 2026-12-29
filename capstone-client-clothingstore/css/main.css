@@ -484,3 +484,25 @@ header#header-user {
     font-weight: 400;
     color: #333;
 }
+/* Category dropdown and its options */
+#category-select,
+#category-select option {
+    background-color: #f3e4d4;
+    color: #4b3526;
+}
+
+#category-select {
+    border-color: #b88c65;
+}
+
+/* Replace the blue outline with brown when clicked */
+#category-select:focus {
+    border-color: #9b6a42;
+    box-shadow: 0 0 0 0.25rem rgba(155, 106, 66, 0.25);
+}
+
+/* Selected option, where supported */
+#category-select option:checked {
+    background-color: #9b6a42;
+    color: white;
+}

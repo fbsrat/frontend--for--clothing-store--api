@@ -1,0 +1,198 @@
+/* Home page layout and colors */
+#main:has(> .filter-box #min-price):has(> #content.content) {
+    --ink: #36271f;
+    --coffee: #75462f;
+    --cream: #f7efe6;
+    --line: #d6bba5;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", Arial, sans-serif;
+
+    display: grid;
+    grid-template-columns: clamp(225px, 22vw, 330px) minmax(0, 1fr);
+    gap: 14px;
+    height: auto;
+    margin: 16px auto 0;
+    padding: 0 12px 24px;
+    box-sizing: border-box;
+}
+
+/* Filter panel */
+#main:has(> #content.content) > .filter-box:has(#min-price) {
+    width: auto;
+    min-width: 0;
+    padding: 22px;
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--ink);
+    font: 400 15px/1.5 var(--sans);
+    box-sizing: border-box;
+}
+
+#main:has(> #content.content) > .filter-box:has(#min-price) h3 {
+    font: 400 30px/1.25 var(--serif);
+    color: var(--ink);
+    margin: 0 0 20px;
+}
+
+/* Category and color dropdowns */
+#main:has(> #content.content) > .filter-box:has(#min-price) :is(label, .form-select) {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+}
+
+#main:has(> #content.content) > .filter-box:has(#min-price) .form-select {
+    background-color: white;
+    border-color: var(--line);
+}
+
+#main:has(> #content.content) > .filter-box:has(#min-price) .form-select:focus {
+    border-color: var(--coffee);
+    box-shadow: 0 0 0 3px #75462f28;
+}
+
+/* Minimum and maximum prices */
+#main:has(> #content.content) > .filter-box:has(#min-price) .form-label span {
+    color: var(--coffee);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+#main:has(> #content.content) > .filter-box:has(#min-price) input[type="range"] {
+    width: 100%;
+    accent-color: var(--coffee);
+    margin-bottom: 16px;
+}
+
+#main:has(> #content.content) > .filter-box:has(#min-price) input[type="range"]::-webkit-slider-runnable-track {
+    background: var(--line);
+}
+
+#main:has(> #content.content) > .filter-box:has(#min-price) input[type="range"]::-webkit-slider-thumb {
+    background: var(--coffee);
+}
+
+#main:has(> #content.content) > .filter-box:has(#min-price) input[type="range"]::-moz-range-track {
+    background: var(--line);
+}
+
+#main:has(> #content.content) > .filter-box:has(#min-price) input[type="range"]::-moz-range-thumb {
+    background: var(--coffee);
+}
+
+/* Three product columns on wide screens */
+#main:has(> .filter-box #min-price) > #content.content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    gap: 12px;
+    align-content: start;
+}
+
+/* Product cards and descriptions */
+#main:has(> .filter-box #min-price) > #content.content .product {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 14px;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    color: #574d46;
+    font: 400 15px/1.45 var(--sans);
+    overflow-wrap: anywhere;
+}
+
+/* Product names */
+#main:has(> .filter-box #min-price) > #content.content .product h4:not(.price) {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    color: var(--ink);
+    font: 400 22px/1.25 var(--serif);
+    letter-spacing: -0.02em;
+}
+
+/* Stack the photo and price vertically */
+#main:has(> .filter-box #min-price) > #content.content .product .photo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0;
+}
+
+/* Larger photos without cropping */
+#main:has(> .filter-box #min-price) > #content.content .product .photo img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: clamp(170px, 16vw, 255px);
+    object-fit: contain;
+    object-position: center;
+    border: none;
+    cursor: pointer;
+}
+
+/* Product prices */
+#main:has(> .filter-box #min-price) > #content.content .product .price {
+    color: var(--coffee);
+    font: 600 18px/1.25 var(--sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    margin: 0;
+}
+
+/* Add to cart */
+#main:has(> .filter-box #min-price) > #content.content .product .add-button {
+    margin-top: auto;
+    padding-top: 6px;
+    justify-content: flex-start;
+}
+
+#main:has(> .filter-box #min-price) > #content.content .product .add-button :is(.btn, button) {
+    background-color: var(--coffee);
+    border: 1px solid var(--coffee);
+    color: white;
+    font: 500 14px/1.4 var(--sans);
+    text-transform: none;
+    letter-spacing: 0.01em;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+#main:has(> .filter-box #min-price) > #content.content .product .add-button :is(.btn, button):hover {
+    background-color: #4e3022;
+    border-color: #4e3022;
+}
+
+#main:has(> .filter-box #min-price) > #content.content .product .add-button :is(.btn, button):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* Smaller screens */
+@media (max-width: 1050px) {
+    #main:has(> .filter-box #min-price) > #content.content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 740px) {
+    #main:has(> .filter-box #min-price):has(> #content.content) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    #main:has(> .filter-box #min-price) > #content.content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
