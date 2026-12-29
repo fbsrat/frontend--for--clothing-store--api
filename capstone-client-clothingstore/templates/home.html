@@ -18,7 +18,7 @@
                class="form-range"
                id="min-price"
                min="0"
-               max="900"
+               max="400"
                value="0"
                oninput="document.getElementById('min-price-display').textContent = this.value"
                onchange="setMinPrice(this)">
@@ -26,16 +26,17 @@
 
     <div class="mb-3">
         <label for="max-price" class="form-label">
-            Maximum Price: $<span id="max-price-display">900</span>
+            Maximum Price: $<span id="max-price-display">0</span>
         </label>
         <input type="range"
                class="form-range"
                id="max-price"
                min="0"
                max="900"
-               value="900"
+               value="0"
                oninput="document.getElementById('max-price-display').textContent = this.value"
                onchange="setMaxPrice(this)">
+        <small class="text-muted">Set to $0 for no maximum.</small>
     </div>
 
     <div class="form-floating mb-3">

@@ -4,17 +4,29 @@
         <h4>{{name}}</h4>
         <div class="photo">
             <img src="./images/products/{{imageUrl}}" alt=""
-                 onclick="showImageDetailForm(`{{name}}`,'/images/products/{{imageUrl}}')"
-            >
-          <h4 class="price">${{price}}</h4>
+                 onclick="showImageDetailForm(`{{name}}`,'/images/products/{{imageUrl}}')">
+            <h4 class="price">${{price}}</h4>
         </div>
         <div>
             <p>{{description}}</p>
         </div>
-
     </div>
+
+    <div class="size-picker" data-category-id="{{categoryId}}" data-name="{{name}}">
+        <div class="size-label" aria-live="polite">{{sizeLabel}}</div>
+        <div class="size-choices" role="group" aria-label="Size for {{name}}">
+            {{#sizes}}
+            <button type="button"
+                    data-size="{{size}}"
+                    aria-pressed="false"
+                    onclick="productService.selectSize(this)">{{size}}</button>
+            {{/sizes}}
+        </div>
+    </div>
+
     <div class="add-button">
-        <button class="btn btn-success" onclick="cartService.addToCart({{productId}})">Add to Cart</button>
+        <button class="btn btn-success"
+                onclick="cartService.addToCart({{productId}})">Add to Cart</button>
     </div>
 </div>
 {{/products}}
