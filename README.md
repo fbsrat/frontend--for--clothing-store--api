@@ -1,7 +1,6 @@
 
 # 🛍️ Clothing Store | Frontend
 
-
 👗 Shoppers can browse clothes and shoes.
 
 📏 They can choose a size before adding an item to their cart.
@@ -354,6 +353,9 @@ capstone-client-clothingstore/
 <img width="1808" height="969" alt="Screenshot (200)" src="https://github.com/user-attachments/assets/fc022bde-bc6f-4901-bce9-e6c46284bef6" />
 
 <img width="1810" height="982" alt="Screenshot (199)" src="https://github.com/user-attachments/assets/478edd2f-e6ca-4022-84fb-53b3005c95bb" />
+
+
+<img width="1825" height="993" alt="Screenshot (209)" src="https://github.com/user-attachments/assets/209918d7-d13e-4777-a793-380456c06283" />
 
 
 <img width="1817" height="996" alt="Screenshot (201)" src="https://github.com/user-attachments/assets/ced49d9b-8bc4-4084-9efc-d533c42a9397" />
