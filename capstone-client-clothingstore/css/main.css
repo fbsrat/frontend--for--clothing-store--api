@@ -471,11 +471,38 @@ header#header-user {
     text-align: center;
     padding: 60px 0;
 }
-
 .empty-cart span {
     display: block;
     font-size: 64px;
     line-height: 1;
+    animation: empty-cart-bounce 1.4s infinite;
+}
+
+@keyframes empty-cart-bounce {
+    0%, 60% {
+        transform: translateY(0);
+        animation-timing-function: ease-out;
+    }
+
+    30% {
+        transform: translateY(-18px);
+        animation-timing-function: ease-in;
+    }
+
+    75% {
+        transform: translateY(-6px);
+        animation-timing-function: ease-in;
+    }
+
+    90%, 100% {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .empty-cart span {
+        animation: none;
+    }
 }
 
 .empty-cart p {

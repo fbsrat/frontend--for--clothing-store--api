@@ -136,9 +136,9 @@ class ShoppingCartService {
             emptyCart.className = "empty-cart";
 
             emptyCart.innerHTML = `
-            <span aria-hidden="true">🥺</span>
-            <p>Your bag is empty.</p>
-        `;
+    <span class="empty-cart-emoji" aria-hidden="true">🥺</span>
+    <p>Your cart is empty.</p>
+`;
 
             contentDiv.appendChild(emptyCart);
             return;
