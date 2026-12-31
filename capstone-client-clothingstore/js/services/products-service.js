@@ -156,6 +156,12 @@ class ProductService {
             templateBuilder.build("product", data, "content", () => {
                 document.querySelectorAll("#content .size-picker").forEach(picker => {
                     const category = picker.dataset.categoryId;
+
+                    if (category === "4") {
+                        picker.querySelector(".size-choices")?.remove();
+                        picker.querySelector(".size-label").textContent = "";
+                        return;
+                    }
                     if (!["1", "2", "3"].includes(category)) return;
 
                     const allowed = category === "3"

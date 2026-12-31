@@ -9,7 +9,10 @@ class ShoppingCartService {
 
     async addToCart(productId, button) {
         const size = button?.dataset.size;
-        if (!size || !Number.isInteger(productId) || productId <= 0) return;
+        if (!Number.isInteger(productId) || productId <= 0) return;
+
+        const category = button.closest(".product").querySelector(".size-picker").dataset.categoryId;
+        if (category !== "4" && !size) return;
 
         const label = button.closest(".product").querySelector(".size-label");
         const start = button.getBoundingClientRect();
@@ -24,7 +27,7 @@ class ShoppingCartService {
             this.setCart(response.data, { id: String(productId), size });
             this.updateCartDisplay();
             label.style.color = "#17643c";
-            label.textContent = "Added to cart — Size " + size;
+            label.textContent = size ? "Added to cart — Size " + size : "Added to cart";
             this.animateAddToCart(start);
         } catch (error) {
             const status = error.response?.status;

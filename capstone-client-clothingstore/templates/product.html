@@ -73,7 +73,8 @@
                 onclick="
                     const label = this.closest('.product').querySelector('.size-label');
 
-                    if (!this.dataset.size) {
+                    if (this.closest('.product').querySelector
+                    ('.size-picker').dataset.categoryId !== '4' && !this.dataset.size) {
                         label.style.color = '#b42318';
                         label.textContent = 'Please select a size first.';
                         return;
@@ -85,7 +86,10 @@
                         window.selectedSizes = new Map();
                     }
 
-                    selectedSizes.set(this.dataset.productId, this.dataset.size);
+                    if (this.dataset.size) {
+    selectedSizes.set(this.dataset.
+    productId, this.dataset.size);
+}
                     this.dataset.busy = 'yes';
 
                     Promise.resolve(cartService.addToCart(Number(this.dataset.productId), this))
