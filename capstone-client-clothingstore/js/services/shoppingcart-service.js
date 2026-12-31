@@ -7,30 +7,33 @@ class ShoppingCartService {
         total:0
     };
 
-    addToCart(productId, button = document.activeElement) {
-        const url = `${config.baseUrl}/cart/products/${productId}`;
+    async addToCart(productId, button) {
+        const size = button?.dataset.size;
+        if (!size || !Number.isInteger(productId) || productId <= 0) return;
 
-        const product = button?.closest(".product");
-        const source = product?.querySelector("img") || button;
-        const start = source && source !== document.body
-            ? source.getBoundingClientRect()
-            : null;
+        const label = button.closest(".product").querySelector(".size-label");
+        const start = button.getBoundingClientRect();
 
-        axios.post(url, {})
-            .then(response => {
-                this.setCart(response.data);
-                this.updateCartDisplay();
-                this.animateAddToCart(start);
+        try {
+            const response = await axios.post(
+                `${config.baseUrl}/cart/products/${productId}`,
+                null,
+                { headers: userService.getHeader() }
+            );
 
-                if (document.querySelector("#main .cart-header")) {
-                    this.loadCartPage();
-                }
-            })
-            .catch(() => {
-                templateBuilder.append("error", {
-                    error: "Add to cart failed."
-                }, "errors");
-            });
+            this.setCart(response.data, { id: String(productId), size });
+            this.updateCartDisplay();
+            label.style.color = "#17643c";
+            label.textContent = "Added to cart — Size " + size;
+            this.animateAddToCart(start);
+        } catch (error) {
+            const status = error.response?.status;
+            label.style.color = "#b42318";
+            label.textContent = status === 401 || status === 403
+                ? "Please log in again."
+                : "Could not add to cart. Check your cart before retrying.";
+            console.error("Add to cart:", error);
+        }
     }
     animateAddToCart(start) {
         const cart = document.querySelector("header .cart")

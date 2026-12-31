@@ -533,3 +533,26 @@ header#header-user {
     background-color: #9b6a42;
     color: white;
 }
+#content .product .size-choices {
+    display: flex;
+    gap: 6px;
+    margin: 6px 0 10px;
+}
+
+#content .product .size-choices button {
+    width: 34px;
+    height: 32px;
+    padding: 0;
+    font-size: 13px;
+    border: 1px solid #b88c65;
+    border-radius: 7px;
+    color: #493124;
+    background: #fff9f1;
+    cursor: pointer;
+}
+
+#content .product .size-choices button[aria-pressed="true"] {
+    color: white;
+    background: #73472e;
+    border-color: #73472e;
+}

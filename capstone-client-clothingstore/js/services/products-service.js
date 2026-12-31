@@ -154,6 +154,20 @@ class ProductService {
             });
 
             templateBuilder.build("product", data, "content", () => {
+                document.querySelectorAll("#content .size-picker").forEach(picker => {
+                    const category = picker.dataset.categoryId;
+                    if (!["1", "2", "3"].includes(category)) return;
+
+                    const allowed = category === "3"
+                        ? ["6", "7","8","9"]
+                        : ["S", "M", "L", "XL"];
+
+                    picker.querySelectorAll("button[data-size]").forEach(button => {
+                        if (!allowed.includes(button.dataset.size)) {
+                            button.remove();
+                        }
+                    });
+                });
                 this.enableButtons();
             });
         } catch (error) {

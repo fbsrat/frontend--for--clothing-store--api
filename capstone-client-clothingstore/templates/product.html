@@ -2,31 +2,97 @@
 <div class="product">
     <div>
         <h4>{{name}}</h4>
+
         <div class="photo">
-            <img src="./images/products/{{imageUrl}}" alt=""
-                 onclick="showImageDetailForm(`{{name}}`,'/images/products/{{imageUrl}}')">
+            <img src="./images/products/{{imageUrl}}"
+                 alt="{{name}}"
+                 onclick="showImageDetailForm(this.alt, this.src)">
             <h4 class="price">${{price}}</h4>
         </div>
-        <div>
-            <p>{{description}}</p>
-        </div>
+
+        <p>{{description}}</p>
     </div>
 
-    <div class="size-picker" data-category-id="{{categoryId}}" data-name="{{name}}">
-        <div class="size-label" aria-live="polite">{{sizeLabel}}</div>
-        <div class="size-choices" role="group" aria-label="Size for {{name}}">
-            {{#sizes}}
-            <button type="button"
-                    data-size="{{size}}"
-                    aria-pressed="false"
-                    onclick="productService.selectSize(this)">{{size}}</button>
-            {{/sizes}}
+    <div class="size-picker"
+         data-ready="yes"
+         data-product-id="{{productId}}"
+         data-category-id="{{categoryId}}">
+
+        <div class="size-label" role="status">Size</div>
+
+        <div class="size-choices"
+             role="group"
+             aria-label="Size for {{name}}"
+             onclick="
+                const choice = event.target.closest('button[data-size]');
+                if (!choice) return;
+
+                const card = this.closest('.product');
+                const add = card.querySelector('.add-to-cart');
+                const label = card.querySelector('.size-label');
+
+                this.querySelectorAll('button').forEach(button => {
+                    button.setAttribute('aria-pressed', String(button === choice));
+                });
+
+                add.dataset.size = choice.dataset.size;
+                label.style.color = '#493124';
+                label.textContent = 'You selected ' + choice.dataset.name + '.';
+             ">
+
+            <button type="button" class="clothing-size"
+                    data-size="S" data-name="Small" aria-pressed="false">S</button>
+
+            <button type="button" class="clothing-size"
+                    data-size="M" data-name="Medium" aria-pressed="false">M</button>
+
+            <button type="button" class="clothing-size"
+                    data-size="L" data-name="Large" aria-pressed="false">L</button>
+
+            <button type="button" class="clothing-size"
+                    data-size="XL" data-name="Extra Large" aria-pressed="false">XL</button>
+
+            <button type="button" class="shoe-size"
+                    data-size="6" data-name="shoe size 6" aria-pressed="false">6</button>
+
+            <button type="button" class="shoe-size"
+                    data-size="7" data-name="shoe size 7" aria-pressed="false">7</button>
+
+            <button type="button" class="shoe-size"
+                    data-size="8" data-name="shoe size 8" aria-pressed="false">8</button>
+
+            <button type="button" class="shoe-size"
+                    data-size="9" data-name="shoe size 9" aria-pressed="false">9</button>
         </div>
     </div>
 
     <div class="add-button">
-        <button class="btn btn-success"
-                onclick="cartService.addToCart({{productId}})">Add to Cart</button>
+        <button type="button"
+                class="btn btn-success add-to-cart"
+                data-product-id="{{productId}}"
+                onclick="
+                    const label = this.closest('.product').querySelector('.size-label');
+
+                    if (!this.dataset.size) {
+                        label.style.color = '#b42318';
+                        label.textContent = 'Please select a size first.';
+                        return;
+                    }
+
+                    if (this.dataset.busy) return;
+
+                    if (typeof selectedSizes === 'undefined') {
+                        window.selectedSizes = new Map();
+                    }
+
+                    selectedSizes.set(this.dataset.productId, this.dataset.size);
+                    this.dataset.busy = 'yes';
+
+                    Promise.resolve(cartService.addToCart(Number(this.dataset.productId), this))
+                        .finally(() => delete this.dataset.busy);
+                ">
+            Add to Cart
+        </button>
     </div>
 </div>
 {{/products}}

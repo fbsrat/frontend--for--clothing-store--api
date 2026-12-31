@@ -1,122 +1,85 @@
-let shoeCategoryId = null;
+const selectedSizes = new Map();
 
 function showProductSizes(products = []) {
-    const cards = document.querySelectorAll("#main .product");
-    const category = document.getElementById("category-select");
-    const selectedCategory = category?.selectedOptions[0]?.textContent
-        .trim().toLowerCase();
+    document.querySelectorAll("#main .product").forEach((card, index) => {
+        const picker = card.querySelector(".size-picker");
+        const add = card.querySelector(".add-button button, .add-to-cart, button.add-button");
+        if (!picker || !add) return;
 
-    function updateSizes() {
-        cards.forEach((card, index) => {
-            const picker = card.querySelector(".size-picker");
-            if (!picker) return;
+        const label = picker.querySelector(".size-label");
+        const choices = picker.querySelector(".size-choices");
+        if (!label || !choices) return;
 
-            const product = products[index];
-            const name = product?.name
-                || picker.dataset.name
-                || card.querySelector("h2, h3, h4:not(.price)")?.textContent
-                || "";
+        const product = products[index];
+        const id = Number(picker.dataset.productId || product?.productId);
+        const shoes = Number(picker.dataset.categoryId || product?.categoryId) === 3;
+        const sizes = shoes ? ["6", "7", "8", "9"] : ["S", "M", "L", "XL"];
+        const names = { S: "Small", M: "Medium", L: "Large", XL: "Extra Large" };
 
-            const categoryId = String(
-                product?.categoryId ?? picker.dataset.categoryId ?? ""
-            );
+        // Keep the selected size when the page updates.
+        if (picker.dataset.ready === "yes") return;
+        picker.dataset.ready = "yes";
+        choices.replaceChildren();
 
-            let shoes;
+        add.disabled = false;
+        add.type = "button";
+        delete add.dataset.size;
 
-            if (selectedCategory === "shoes") {
-                shoes = true;
-            } else if (shoeCategoryId !== null && categoryId) {
-                shoes = categoryId === shoeCategoryId;
-            } else {
-                shoes = /\b(shoes?|sneakers?|boots?|sandals?|heels?|flats?|loafers?|flip.flops?|reebok|adidas)\b/i.test(name);
+        sizes.forEach(size => {
+            const option = document.createElement("button");
+            option.type = "button";
+            option.textContent = size;
+            option.dataset.size = size;
+            option.setAttribute("aria-pressed", "false");
+
+            // Selecting a size does not add the product to the cart.
+            option.onclick = () => {
+                choices.querySelectorAll("button").forEach(button => {
+                    button.setAttribute("aria-pressed", String(button === option));
+                });
+
+                selectedSizes.set(String(id), size);
+                add.dataset.size = size;
+                label.style.color = "#493124";
+                label.textContent = "You selected " + (names[size] || "shoe size " + size) + ".";
+            };
+
+            choices.appendChild(option);
+        });
+
+        // Only Add to Cart sends the request.
+        add.onclick = async () => {
+            if (add.dataset.busy === "yes") return;
+
+            if (!add.dataset.size || !Number.isInteger(id) || id < 1) {
+                label.style.color = "#b42318";
+                label.textContent = !add.dataset.size
+                    ? "Please select a size first."
+                    : "Missing product ID. Check product.html.";
+                return;
             }
 
-            setSizeChoices(picker, shoes);
-        });
-    }
-
-    updateSizes();
-
-    if (shoeCategoryId !== null || cards.length === 0) return;
-
-    categoryService.getAllCategories(categories => {
-        const shoeCategory = categories.find(category =>
-            category.name.trim().toLowerCase() === "shoes"
-        );
-
-        if (!shoeCategory) return;
-
-        shoeCategoryId = String(shoeCategory.categoryId);
-        updateSizes();
+            add.dataset.busy = "yes";
+            try {
+                await cartService.addToCart(id, add);
+            } catch (error) {
+                label.style.color = "#b42318";
+                label.textContent = "Could not add to cart. Please check your cart.";
+                console.error(error);
+            } finally {
+                delete add.dataset.busy;
+            }
+        };
     });
 }
 
-function setSizeChoices(picker, shoes) {
-    const type = shoes ? "shoes" : "clothing";
-    if (picker.dataset.type === type) return;
+document.addEventListener("DOMContentLoaded", () => {
+    const main = document.getElementById("main");
+    if (!main) return;
 
-    const label = picker.firstElementChild;
-    const choices = picker.querySelector(".size-choices");
-
-    if (!label || !choices) return;
-
-    picker.dataset.type = type;
-
-    label.classList.add("size-label");
-    label.classList.remove("size-confirmation");
-    label.setAttribute("aria-live", "polite");
-    label.textContent = shoes ? "Shoe size" : "Size";
-
-    const sizes = shoes ? ["6", "7", "8", "9"] : ["S", "M", "L", "XL"];
-
-    const names = {
-        S: "Small (S)",
-        M: "Medium (M)",
-        L: "Large (L)",
-        XL: "Extra large (XL)"
-    };
-
-    const card = picker.closest(".product");
-    const addButton = card?.querySelector(".add-button button, button.add-button");
-
-    if (addButton) {
-        addButton.disabled = true;
-        delete addButton.dataset.size;
-    }
-
-    choices.replaceChildren();
-
-    sizes.forEach(size => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.size = size;
-        button.textContent = size;
-        button.setAttribute("aria-pressed", "false");
-
-        button.addEventListener("click", () => {
-            // Move the checkmark to the newly selected size.
-            choices.querySelectorAll("button").forEach(option => {
-                const selected = option === button;
-                option.setAttribute("aria-pressed", String(selected));
-                option.textContent = selected
-                    ? "✓ " + option.dataset.size
-                    : option.dataset.size;
-            });
-
-            // Show the confirmation on this product only.
-            label.textContent = shoes
-                ? `Shoe size ${size} selected`
-                : `${names[size]} selected`;
-
-            label.classList.add("size-confirmation");
-
-            if (addButton) {
-                addButton.dataset.size = size;
-                addButton.disabled = false;
-            }
-        });
-
-        choices.appendChild(button);
+    new MutationObserver(() => showProductSizes()).observe(main, {
+        childList: true,
+        subtree: true
     });
-
-}
+    showProductSizes();
+});
